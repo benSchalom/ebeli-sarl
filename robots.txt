@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ebeli-sarl.vercel.app/sitemap.xml
