@@ -142,6 +142,8 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdro
 
 /* Livraison */
 #livraison .grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+/* Empêche une image (lente ou non chargée) d'élargir sa colonne et d'écraser l'autre */
+.hero .wrap>*,#livraison .grid>*,#localisation .grid>*{min-width:0}
 #livraison img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;aspect-ratio:4/3;object-fit:cover}
 #livraison .txt p{color:var(--muted);margin:14px 0 22px;max-width:52ch}
 
@@ -314,7 +316,7 @@ footer{background:var(--navy-2);color:#cfdcf0;padding:40px 0 calc(28px + var(--b
   <div class="wrap">
     <div class="hero-text">
       <h1>EBELI <span class="sarl">SARL</span></h1>
-      <p class="slogan">« Toutes les marques, un seul dépôt. »</p>
+      <p class="slogan">Toutes les marques, un seul dépôt.</p>
       <p class="lead">À la recherche de vos boissons préférées ? EBELI SARL vous accueille à Yaoundé pour tous vos besoins en boissons. Retrouvez différentes marques dans un seul dépôt. Vente en casiers et livraison partout à Yaoundé.</p>
 
       <div class="addr">
@@ -351,7 +353,7 @@ footer{background:var(--navy-2);color:#cfdcf0;padding:40px 0 calc(28px + var(--b
   <div class="wrap">
     <p class="eyebrow">Nos produits</p>
     <h2 class="sec-title">Nos boissons</h2>
-    <p class="sec-sub">Découvrez quelques-unes des marques que vous pouvez retrouver chez nous : bières, jus, eaux minérales, sodas et bien d'autres — vendues en casiers.</p>
+    <p class="sec-sub">Découvrez quelques-unes des marques que vous pouvez retrouver chez nous : bières, jus, eaux minérales, sodas et bien d'autres vendues en casiers.</p>
 
     <img class="banner" loading="lazy" decoding="async" width="1000" height="563"
          src="/assets/catalogue.jpg"
@@ -557,7 +559,7 @@ footer{background:var(--navy-2);color:#cfdcf0;padding:40px 0 calc(28px + var(--b
         </ul>
       </div>
     </div>
-    <div class="copy">© <span id="year">2026</span> EBELI SARL — Dépôt de boissons, Yaoundé. Tous droits réservés.</div>
+    <div class="copy">© <span id="year">2026</span> EBELI SARL Dépôt de boissons, Yaoundé. Tous droits réservés.</div>
   </div>
 </footer>
 
