@@ -113,14 +113,29 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdro
 
 /* Boissons */
 #boissons{background:var(--bg)}
-.cat-photo{border-radius:var(--radius);box-shadow:var(--shadow);margin:22px 0 28px;width:100%;aspect-ratio:16/9;object-fit:cover}
-.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.cat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
-.cat h3{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:1.12rem;font-weight:700;margin-bottom:12px}
-.cat .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--navy)}
-.cat .ic svg{width:22px;height:22px;color:var(--gold)}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{background:#eef3fb;color:#23416e;border:1px solid #dde7f4;font-size:.82rem;font-weight:500;padding:5px 11px;border-radius:999px}
+.banner{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow-sm);margin:22px 0 10px}
+.filters{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 6px}
+.fbtn{font-family:var(--head);font-weight:600;font-size:.9rem;cursor:pointer;border:1.5px solid var(--line);background:#fff;color:var(--navy);padding:9px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;transition:all .15s;min-height:44px}
+.fbtn:hover{border-color:var(--gold-2)}
+.fbtn .count{font-size:.74rem;font-weight:700;background:#eef3fb;color:#43577b;padding:1px 7px;border-radius:999px}
+.fbtn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fbtn.active .count{background:rgba(245,196,81,.22);color:var(--gold)}
+.catwrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.catcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden}
+.catcard.hide{display:none}
+.cathead{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.cathead .dot{width:36px;height:36px;border-radius:10px;background:var(--acc);display:grid;place-items:center;flex:none}
+.cathead .dot svg{width:19px;height:19px;color:#fff}
+.cathead h3{font-size:1.08rem;color:var(--navy);font-weight:700}
+.cathead .cnt{margin-left:auto;font-family:var(--head);font-weight:700;font-size:.8rem;color:var(--acc);background:var(--acc-bg);padding:3px 11px;border-radius:999px}
+.catlist{list-style:none;margin:0;padding:14px 20px 18px;columns:2;column-gap:24px}
+.catlist li{break-inside:avoid;display:flex;align-items:center;gap:9px;padding:6px 0;font-size:.95rem;color:#243a5e;font-weight:500}
+.catlist li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
+.catcard[data-cat="brasseries"]{--acc:#d99a1e;--acc-bg:#fdf4e2}
+.catcard[data-cat="guinness"]{--acc:#2b2b2b;--acc-bg:#ededed}
+.catcard[data-cat="kadji"]{--acc:#2E6BB5;--acc-bg:#e9f1fb}
+.catcard[data-cat="autres"]{--acc:#1F8A80;--acc-bg:#e5f4f2}
+.note a{color:#6b5618;font-weight:700;text-decoration:underline;white-space:nowrap}
 .note{margin-top:22px;background:#fff8e6;border:1px solid #f3e2b0;border-left:4px solid var(--gold);
   border-radius:12px;padding:14px 16px;color:#6b5618;font-size:.92rem;display:flex;gap:10px}
 .note svg{width:20px;height:20px;color:var(--gold-2);flex:none;margin-top:1px}
@@ -192,7 +207,25 @@ footer{background:var(--navy-2);color:#cfdcf0;padding:40px 0 calc(28px + var(--b
 .mobilebar a svg{width:22px;height:22px}
 .mobilebar a.wa svg{color:#4be07f}
 .mobilebar a.call svg,.mobilebar a.dir svg{color:var(--gold)}
-.mobilebar a+a{border-left:1px solid rgba(255,255,255,.12)}
+.mobilebar button.call{background:none;border:0;cursor:pointer}
+.mobilebar>*+*{border-left:1px solid rgba(255,255,255,.12)}
+
+/* Choix du numéro d'appel */
+.call-sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center}
+.call-sheet[hidden]{display:none}
+.call-backdrop{position:absolute;inset:0;background:rgba(6,20,45,.5)}
+.call-panel{position:relative;background:#fff;width:100%;max-width:430px;border-radius:18px 18px 0 0;
+  padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:sheetUp .2s ease}
+@keyframes sheetUp{from{transform:translateY(18px);opacity:.5}to{transform:none;opacity:1}}
+.call-title{font-family:var(--head);font-weight:700;color:var(--navy);text-align:center;margin:2px 0 14px;font-size:1.05rem}
+.call-opt{display:flex;align-items:center;gap:12px;font-family:var(--head);font-weight:600;color:var(--navy);
+  border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;font-size:1.02rem}
+.call-opt:hover{border-color:var(--gold-2);background:#fffdf6}
+.call-opt .op{font-size:.68rem;font-weight:700;letter-spacing:.06em;background:var(--navy);color:var(--gold);padding:3px 8px;border-radius:6px}
+.call-opt svg{width:20px;height:20px;color:var(--gold-2);margin-left:auto}
+.call-cancel{width:100%;margin-top:2px;background:#f0f3f8;border:0;border-radius:12px;padding:13px;
+  font-family:var(--head);font-weight:600;color:var(--muted);cursor:pointer;font-size:1rem}
+@media(min-width:520px){.call-sheet{align-items:center}.call-panel{border-radius:18px}}
 
 /* Responsive */
 @media(max-width:860px){
@@ -210,9 +243,11 @@ footer{background:var(--navy-2);color:#cfdcf0;padding:40px 0 calc(28px + var(--b
   .menu .nav-cta{display:none}
   .burger{display:inline-flex}
   .mobilebar{display:grid}
-  .cats,.why-grid,.contact-grid{grid-template-columns:1fr}
+  .catwrap,.why-grid,.contact-grid{grid-template-columns:1fr}
   section{padding:42px 0}
 }
+@media(max-width:760px){.catwrap{grid-template-columns:1fr}}
+@media(max-width:430px){.catlist{columns:1}}
 @media(min-width:721px){ .mobilebar{display:none !important} }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -293,7 +328,7 @@ footer{background:var(--navy-2);color:#cfdcf0;padding:40px 0 calc(28px + var(--b
       </div>
 
       <div class="hero-actions">
-        <a href="tel:+237672848012" class="btn btn-gold"><svg aria-hidden="true"><use href="#i-phone"/></svg> Nous appeler</a>
+        <button type="button" class="btn btn-gold" data-call><svg aria-hidden="true"><use href="#i-phone"/></svg> Nous appeler</button>
         <a href="https://wa.me/237672848012?text=Bonjour%20EBELI%20SARL%2C%20je%20souhaite%20des%20informations%20sur%20vos%20boissons." class="btn btn-wa" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp</a>
         <a href="https://www.google.com/maps?q=3.9006489429104003,11.562144756317139&z=17&hl=fr" class="btn btn-outline-light" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg> Nous trouver</a>
       </div>
@@ -316,56 +351,59 @@ footer{background:var(--navy-2);color:#cfdcf0;padding:40px 0 calc(28px + var(--b
   <div class="wrap">
     <p class="eyebrow">Nos produits</p>
     <h2 class="sec-title">Nos boissons</h2>
-    <p class="sec-sub">Découvrez quelques-unes des marques que vous pouvez retrouver chez nous : bières, jus, eaux minérales, sodas et bien d'autres vendues en casiers.</p>
+    <p class="sec-sub">Découvrez quelques-unes des marques que vous pouvez retrouver chez nous : bières, jus, eaux minérales, sodas et bien d'autres — vendues en casiers.</p>
 
-    <img class="cat-photo" loading="lazy" decoding="async" width="1000" height="563"
+    <img class="banner" loading="lazy" decoding="async" width="1000" height="563"
          src="/assets/catalogue.jpg"
          srcset="/assets/catalogue-640.jpg 640w, /assets/catalogue.jpg 1000w" sizes="(max-width:1120px) 100vw, 1084px"
          alt="Sélection de boissons disponibles chez EBELI SARL : bières, sodas et eaux minérales">
 
-    <div class="cats">
-      <div class="cat">
-        <h3><span class="ic"><svg aria-hidden="true"><use href="#i-bottle"/></svg></span> Produits de brasseries</h3>
-        <div class="chips">
-          <span class="chip">33 Export</span><span class="chip">Castel</span><span class="chip">Dopel</span>
-          <span class="chip">Mutzig</span><span class="chip">Beaufort</span><span class="chip">Beaufort Light</span>
-          <span class="chip">Chill</span><span class="chip">Isenberg</span><span class="chip">Booster Cola</span>
-          <span class="chip">Booster Djin</span><span class="chip">Castel Milk Souk</span><span class="chip">Impérial</span>
-          <span class="chip">Magnian</span><span class="chip">TOP</span><span class="chip">Eau Vitale</span>
-          <span class="chip">Coca-Cola Youzou</span><span class="chip">Djino</span><span class="chip">Vimto</span>
-          <span class="chip">Orangina</span><span class="chip">Eau Tangui</span><span class="chip">Heineken</span>
-        </div>
+    <div class="filters" id="filters">
+      <button class="fbtn active" data-f="all">Toutes <span class="count">37</span></button>
+      <button class="fbtn" data-f="brasseries">Brasseries <span class="count">21</span></button>
+      <button class="fbtn" data-f="guinness">Guinness <span class="count">7</span></button>
+      <button class="fbtn" data-f="kadji">Kadji <span class="count">4</span></button>
+      <button class="fbtn" data-f="autres">Autres <span class="count">5</span></button>
+    </div>
+
+    <div class="catwrap" id="catwrap">
+      <div class="catcard" data-cat="brasseries">
+        <div class="cathead"><span class="dot"><svg aria-hidden="true"><use href="#i-bottle"/></svg></span><h3>Produits de brasseries</h3><span class="cnt">21</span></div>
+        <ul class="catlist">
+          <li>33 Export</li><li>Castel</li><li>Dopel</li><li>Mutzig</li><li>Beaufort</li>
+          <li>Beaufort Light</li><li>Chill</li><li>Isenberg</li><li>Booster Cola</li><li>Booster Djin</li>
+          <li>Castel Milk Souk</li><li>Impérial</li><li>Magnian</li><li>TOP</li><li>Eau Vitale</li>
+          <li>Coca-Cola Youzou</li><li>Djino</li><li>Vimto</li><li>Orangina</li><li>Eau Tangui</li><li>Heineken</li>
+        </ul>
       </div>
 
-      <div class="cat">
-        <h3><span class="ic"><svg aria-hidden="true"><use href="#i-cup"/></svg></span> Produits Guinness</h3>
-        <div class="chips">
-          <span class="chip">Grande Guinness</span><span class="chip">Petite Guinness</span><span class="chip">Orijin</span>
-          <span class="chip">Harp</span><span class="chip">Malta</span><span class="chip">Ice Black</span>
-          <span class="chip">Ice Pineapple</span>
-        </div>
+      <div class="catcard" data-cat="guinness">
+        <div class="cathead"><span class="dot"><svg aria-hidden="true"><use href="#i-cup"/></svg></span><h3>Produits Guinness</h3><span class="cnt">7</span></div>
+        <ul class="catlist">
+          <li>Grande Guinness</li><li>Petite Guinness</li><li>Orijin</li><li>Harp</li>
+          <li>Malta</li><li>Ice Black</li><li>Ice Pineapple</li>
+        </ul>
       </div>
 
-      <div class="cat">
-        <h3><span class="ic"><svg aria-hidden="true"><use href="#i-can"/></svg></span> Produits Kadji</h3>
-        <div class="chips">
-          <span class="chip">Kadji Blonde</span><span class="chip">BISSE</span><span class="chip">K44</span><span class="chip">Jus UCB</span>
-        </div>
+      <div class="catcard" data-cat="kadji">
+        <div class="cathead"><span class="dot"><svg aria-hidden="true"><use href="#i-can"/></svg></span><h3>Produits Kadji</h3><span class="cnt">4</span></div>
+        <ul class="catlist">
+          <li>Kadji Blonde</li><li>BISSE</li><li>K44</li><li>Jus UCB</li>
+        </ul>
       </div>
 
-      <div class="cat">
-        <h3><span class="ic"><svg aria-hidden="true"><use href="#i-water"/></svg></span> Autres boissons</h3>
-        <div class="chips">
-          <span class="chip">Jus cassables</span><span class="chip">Jus en bouteilles plastiques</span>
-          <span class="chip">Eaux minérales</span><span class="chip">Sodas</span>
-          <span class="chip">Autres boissons disponibles</span>
-        </div>
+      <div class="catcard" data-cat="autres">
+        <div class="cathead"><span class="dot"><svg aria-hidden="true"><use href="#i-water"/></svg></span><h3>Autres boissons</h3><span class="cnt">5</span></div>
+        <ul class="catlist">
+          <li>Jus cassables</li><li>Jus en bouteilles plastiques</li><li>Eaux minérales</li>
+          <li>Sodas</li><li>Autres boissons disponibles</li>
+        </ul>
       </div>
     </div>
 
     <div class="note">
       <svg aria-hidden="true"><use href="#i-info"/></svg>
-      <span>Ces marques sont présentées à titre indicatif. Les disponibilités peuvent varier : <strong>appelez-nous</strong> pour confirmer les produits en stock.</span>
+      <span>Ces marques sont présentées à titre indicatif. Les disponibilités peuvent varier : appelez-nous au <a href="tel:+237672848012">+237 672 84 80 12</a> (MTN) ou <a href="tel:+237688580056">+237 688 58 00 56</a> (Orange) pour confirmer les produits en stock.</span>
     </div>
   </div>
 </section>
@@ -519,16 +557,27 @@ footer{background:var(--navy-2);color:#cfdcf0;padding:40px 0 calc(28px + var(--b
         </ul>
       </div>
     </div>
-    <div class="copy">© <span id="year">2026</span> EBELI SARL Dépôt de boissons, Yaoundé. Tous droits réservés.</div>
+    <div class="copy">© <span id="year">2026</span> EBELI SARL — Dépôt de boissons, Yaoundé. Tous droits réservés.</div>
   </div>
 </footer>
 
 <!-- ======= BARRE FIXE MOBILE ======= -->
 <nav class="mobilebar" aria-label="Actions rapides">
-  <a class="call" href="tel:+237672848012"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a>
+  <button class="call" type="button" data-call><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</button>
   <a class="wa" href="https://wa.me/237672848012?text=Bonjour%20EBELI%20SARL%2C%20je%20vous%20contacte%20depuis%20votre%20site." rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
   <a class="dir" href="https://www.google.com/maps/dir/?api=1&destination=3.9006489429104003,11.562144756317139" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-dir"/></svg>Itinéraire</a>
 </nav>
+
+<!-- ======= CHOIX DU NUMÉRO D'APPEL ======= -->
+<div class="call-sheet" id="callSheet" role="dialog" aria-modal="true" aria-label="Choisir un numéro à appeler" hidden>
+  <div class="call-backdrop" data-close></div>
+  <div class="call-panel">
+    <p class="call-title">Appeler EBELI SARL</p>
+    <a class="call-opt" href="tel:+237672848012"><span class="op">MTN</span> +237 672 84 80 12 <svg aria-hidden="true"><use href="#i-phone"/></svg></a>
+    <a class="call-opt" href="tel:+237688580056"><span class="op">Orange</span> +237 688 58 00 56 <svg aria-hidden="true"><use href="#i-phone"/></svg></a>
+    <button class="call-cancel" type="button" data-close>Annuler</button>
+  </div>
+</div>
 
 <!-- ======= JSON-LD (SEO local) ======= -->
 <script type="application/ld+json">
@@ -562,6 +611,33 @@ footer{background:var(--navy-2);color:#cfdcf0;padding:40px 0 calc(28px + var(--b
     a.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');});
   });
   var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+
+  // Choix du numéro avant l'appel
+  var sheet=document.getElementById('callSheet');
+  function openCall(){sheet.hidden=false;document.body.style.overflow='hidden';}
+  function closeCall(){sheet.hidden=true;document.body.style.overflow='';}
+  document.querySelectorAll('[data-call]').forEach(function(t){
+    t.addEventListener('click',function(e){e.preventDefault();openCall();});
+  });
+  sheet.addEventListener('click',function(e){
+    if(e.target.closest('[data-close]')) closeCall();
+    else if(e.target.closest('.call-opt')) setTimeout(closeCall,120); // referme après lancement de l'appel
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeCall();});
+
+  // Filtre des catégories de boissons
+  var filters=document.getElementById('filters');
+  if(filters){
+    filters.addEventListener('click',function(e){
+      var btn=e.target.closest('.fbtn'); if(!btn)return;
+      var f=btn.getAttribute('data-f');
+      filters.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('active');});
+      btn.classList.add('active');
+      document.querySelectorAll('#catwrap .catcard').forEach(function(card){
+        card.classList.toggle('hide', !(f==='all'||card.getAttribute('data-cat')===f));
+      });
+    });
+  }
 })();
 </script>
 </body>
