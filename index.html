@@ -204,12 +204,12 @@ footer{background:var(--navy-2);color:#cfdcf0;padding:40px 0 calc(28px + var(--b
 .mobilebar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;
   grid-template-columns:repeat(3,1fr);background:var(--navy);box-shadow:0 -6px 20px rgba(0,0,0,.25);
   border-top:2px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}
-.mobilebar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  height:var(--bar);color:#fff;font-family:var(--head);font-weight:600;font-size:.72rem}
-.mobilebar a svg{width:22px;height:22px}
-.mobilebar a.wa svg{color:#4be07f}
-.mobilebar a.call svg,.mobilebar a.dir svg{color:var(--gold)}
-.mobilebar button.call{background:none;border:0;cursor:pointer}
+.mobilebar a,.mobilebar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:100%;height:var(--bar);color:#fff;font-family:var(--head);font-weight:600;font-size:.72rem;
+  background:none;border:0;cursor:pointer;padding:0}
+.mobilebar a svg,.mobilebar button svg{width:22px;height:22px}
+.mobilebar .wa svg{color:#4be07f}
+.mobilebar .call svg,.mobilebar .dir svg{color:var(--gold)}
 .mobilebar>*+*{border-left:1px solid rgba(255,255,255,.12)}
 
 /* Choix du numéro d'appel */
